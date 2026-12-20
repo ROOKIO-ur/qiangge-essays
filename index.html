@@ -256,6 +256,45 @@ body[data-view="reader"] .site{visibility:hidden}
 .reader-nav{margin-top:52px; padding-top:24px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
 .reader-nav .btn{max-width:48%; overflow:hidden; text-overflow:ellipsis}
 
+/* ==================== 写作 / 卡片占位 ==================== */
+.card-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#EFF6F2}
+.card-ph svg{width:36%}
+.card-new{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  min-height:270px;padding:26px 18px;border-radius:16px;cursor:pointer;
+  border:1.5px dashed rgba(0,112,74,.42); background:rgba(241,247,244,.55);
+  color:var(--green); font-weight:800; font-size:16px; text-align:center;
+  transition:border-color .3s var(--ease), background .3s, transform .35s var(--ease);
+}
+.card-new:hover{border-color:var(--green); background:#F1F7F4; transform:translateY(-5px)}
+.card-new .plus{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-size:26px;font-weight:400;line-height:1;transition:transform .35s var(--ease)}
+.card-new:hover .plus{transform:rotate(90deg) scale(1.05)}
+.card-new small{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.7}
+.mine-badge{display:inline-block;padding:2px 9px;border-radius:999px;background:#F1F7F4;color:var(--green);font-size:11px;font-weight:700}
+
+.editor{position:fixed;inset:0;z-index:75;overflow-y:auto;background:var(--card);display:none}
+body[data-view="editor"]{overflow:hidden}
+body[data-view="editor"] .editor{display:block}
+body[data-view="editor"] .site{visibility:hidden}
+.editor-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:16px clamp(20px,5vw,40px);border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.9);backdrop-filter:blur(12px)}
+.editor-body{max-width:720px;margin:0 auto;padding:clamp(24px,5vh,52px) clamp(20px,5vw,24px) 90px}
+.ed-title{all:unset;display:block;width:100%;font-family:var(--font);font-weight:800;letter-spacing:-.02em;
+  font-size:clamp(26px,4.2vw,40px);line-height:1.25;color:var(--deep);margin-bottom:12px}
+.ed-title::placeholder{color:#CDC8C0}
+.ed-meta{display:flex;align-items:center;gap:11px;font-size:12.5px;letter-spacing:.05em;color:var(--faint);
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.ed-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;display:inline-block}
+.ed-text{all:unset;display:block;width:100%;min-height:42vh;font-family:var(--font);font-size:17.5px;
+  line-height:1.9;color:#2C2C2C;white-space:pre-wrap}
+.ed-text::placeholder{color:#CDC8C0}
+.ed-tags{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.ed-tags input{all:unset;width:100%;font-family:var(--font);font-size:13.5px;color:var(--ink)}
+.ed-tags input::placeholder{color:#B5B0A8}
+.ed-hint{margin:16px 0 0;font-size:12.5px;line-height:1.75;color:var(--faint)}
+
 /* ==================== 动效 ==================== */
 .reveal{opacity:0; transform:translateY(20px); transition:opacity .8s var(--ease), transform .8s var(--ease)}
 .reveal.in{opacity:1; transform:none}
@@ -316,7 +355,8 @@ body[data-view="reader"] .site{visibility:hidden}
         <a href="#about">关于</a>
         <a href="#write">写作</a>
       </nav>
-      <a class="btn solid sm" href="#notes" style="margin-left:8px">读第一篇</a>
+      <a class="btn sm" href="#notes" style="margin-left:8px">读一篇</a>
+      <button class="btn solid sm" id="writeBtn" style="margin-left:8px">✎ 写一篇</button>
     </div>
   </header>
 
@@ -330,20 +370,12 @@ body[data-view="reader"] .site{visibility:hidden}
           <p>一个还没写出来的作家，先给自己盖了个地方。这里没有热点，没有结论，只有一个年轻人看到的东西。</p>
           <div class="hero-actions">
             <a class="btn solid" href="#notes">从最新的读起</a>
-            <a class="btn" href="#about">关于我</a>
+            <button class="btn" id="writeBtn2">✎ 写一篇</button>
           </div>
         </div>
         <div class="art" aria-hidden="true">
-          <div class="ring"></div>
-          <div class="ring short"></div>
-          <div class="core">强</div>
-<svg class="star s1" viewBox="0 0 24 24"><path d="M12 1.6l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.8 6.2 19.4l1.6-6.6L2.6 8.4l6.8-.5z"/></svg>
-<svg class="star s2" viewBox="0 0 24 24"><path d="M12 1.6l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.8 6.2 19.4l1.6-6.6L2.6 8.4l6.8-.5z"/></svg>
-<svg class="star s3" viewBox="0 0 24 24"><path d="M12 1.6l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.8 6.2 19.4l1.6-6.6L2.6 8.4l6.8-.5z"/></svg>
-          <span class="dotm d1"></span><span class="dotm d2"></span><span class="dotm d3"></span>
+          <img class="art-img" src="img/web_wall.jpg" alt="">
           <div class="caption"><b>强哥</b><span>大学生 · 想成为作家 · 和平精英最高黄金</span></div>
-        </div>
-        </div>
         </div>
       </div>
     </section>
@@ -426,6 +458,23 @@ body[data-view="reader"] .site{visibility:hidden}
   <div class="reader-body" id="readerBody"></div>
 </article>
 
+<section class="editor" id="editor" aria-hidden="true">
+  <div class="editor-bar">
+    <button class="back" id="edCancel">
+      <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>取消
+    </button>
+    <span class="reader-count" id="edStatus">草稿自动保存</span>
+    <button class="btn solid sm" id="edSave">保存</button>
+  </div>
+  <div class="editor-body">
+    <input class="ed-title" id="edTitle" placeholder="标题…" maxlength="60">
+    <div class="ed-meta"><span id="edDate"></span><i></i><span id="edCount">0 字</span></div>
+    <textarea class="ed-text" id="edText" placeholder="就写今天的。写不好也写。"></textarea>
+    <div class="ed-tags"><input id="edTag" placeholder="标签（可不填，比如：日常）" maxlength="12"></div>
+    <p class="ed-hint">写完点右上角「保存」。这一篇会存在这个浏览器里——关掉网页、过几天再打开都还在。换手机或换浏览器看不到。</p>
+  </div>
+</section>
+
 <button class="totop" id="totop" title="回到顶部">
   <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
@@ -435,8 +484,8 @@ body[data-view="reader"] .site{visibility:hidden}
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
 
-  const posts = [
-    { d:'2026 · 12 · 18', t:'我不喜欢自己的笔名，但我用它', read:'2 分钟', tags:['笔名'],
+  const staticPosts = [
+    { d:'2026 · 12 · 18', t:'我不喜欢自己的笔名，但我用它', read:'2 分钟', tags:['笔名'], img:'img/web_ink1.jpg',
       ex:'“强哥”是我哥叫的。后来我投稿的时候随手写了这两个字，就一直用到现在。',
       body:[
         '“强哥”是我哥叫的。他比我大六岁，叫得随意，像在叫人吃饭。',
@@ -444,7 +493,7 @@ body[data-view="reader"] .site{visibility:hidden}
         '我其实不太喜欢它。它不像一个写作者的名字，更像楼下修电脑的师傅。但我一直没换。',
         '一个写东西的人，先得有一个别人能想起来的名字，然后才能有别的东西。名字难听也是名字。它至少是我自己捡的。'
       ]},
-    { d:'2026 · 12 · 15', t:'我的文艺青年认证材料', read:'2 分钟', tags:['自述'],
+    { d:'2026 · 12 · 15', t:'我的文艺青年认证材料', read:'2 分钟', tags:['自述'], img:'img/web_ink2.jpg',
       ex:'我一般自己称自己为文艺青年。说这句话的时候手里最好有杯美式，不加糖——加糖就不像话了。',
       body:[
         '我一般自己称自己为文艺青年。这句话说出口要慢一点，手里最好有杯美式，不加糖——加糖就不像话了。',
@@ -459,7 +508,7 @@ body[data-view="reader"] .site{visibility:hidden}
         '八、有一本手抄笔记本，买来三年，第一页空着——大概是留给什么大事。',
         '以上材料，我自己看着都觉得挺像那么回事。所以就一边心虚，一边继续用。装久了，也就真是了。'
       ]},
-    { d:'2026 · 12 · 09', t:'凌晨一点的便利店', read:'3 分钟', tags:['日常'],
+    { d:'2026 · 12 · 09', t:'凌晨一点的便利店', read:'3 分钟', tags:['日常'], img:'img/web_blue.jpg',
       ex:'宿舍楼十一点半锁门。我把这句话说给很多人听，他们都当玩笑。',
       body:[
         '宿舍楼十一点半锁门。我把这句话说给很多人听，他们都当玩笑。今天是我第十二次踩着关门的点回来，手里还捏着一根关东煮的竹签。',
@@ -468,7 +517,7 @@ body[data-view="reader"] .site{visibility:hidden}
         '那天我在店门口的白板上写：本店无 WiFi。第二天她把它擦掉，改成——本店有热汤。',
         '我想写清楚：一个人为什么会在凌晨一点站在冷柜前，挑一根最便宜的玉米。这件事没人教我写，但每个晚上都在给我上课。'
       ]},
-    { d:'2026 · 11 · 24', t:'把台灯挪到左边', read:'2 分钟', tags:['写作'],
+    { d:'2026 · 11 · 24', t:'把台灯挪到左边', read:'2 分钟', tags:['写作'], img:'img/web_orange.jpg',
       ex:'我一边打字一边被自己的影子压住纸。把它挪到左边，影子去了右边，字就亮在正中间。',
       body:[
         '写作的手感，是从挪一盏灯开始的。',
@@ -477,7 +526,7 @@ body[data-view="reader"] .site{visibility:hidden}
         '写作大概也是这样。这三个月我做了很多类似的事：把手机放到阳台充电，把闹钟拨到六点四十，把书桌收拾到只剩一支笔。它们都没让我写出什么。',
         '但它们让我坐下来了——这件事占了一半。剩下那一半，是等那句话自己来。'
       ]},
-    { d:'2026 · 11 · 06', t:'阳台上的第三张凳子', read:'2 分钟', tags:['日常'],
+    { d:'2026 · 11 · 06', t:'阳台上的第三张凳子', read:'2 分钟', tags:['日常'], img:'img/web_red.jpg',
       ex:'写不出来的人，缺的往往不是一个想法，是一个可以不做什么的地方。',
       body:[
         '宿舍阳台一直放着两张塑料凳。现在我搬了第三张进来。',
@@ -498,6 +547,13 @@ body[data-view="reader"] .site{visibility:hidden}
       ]}
   ];
 
+  /* 我写的随笔：存在这台设备的浏览器里 */
+  let mine = [];
+  try { mine = JSON.parse(localStorage.getItem('qg-mine') || '[]') || []; } catch(e) { mine = []; }
+  let posts = mine.concat(staticPosts);
+  function persistMine(){ try { localStorage.setItem('qg-mine', JSON.stringify(mine)); } catch(e){} }
+  function refreshPosts(){ posts = mine.concat(staticPosts); }
+
   /* 卡片顶部的抽象图形 */
   const shapes = [
     '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="none" stroke="#1E3932" stroke-width="4"/><circle cx="60" cy="60" r="15" fill="#1E3932"/><path d="M95 25l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#F5C342"/></svg>',
@@ -508,20 +564,27 @@ body[data-view="reader"] .site{visibility:hidden}
   ];
 
   /* 卡片 */
-  $('#cards').innerHTML = posts.map((p, i) => `
-    <article class="card reveal" data-i="${i}" style="transition-delay:${i * 60}ms">
-      <div class="card-top">${shapes[i % shapes.length]}</div>
+  const PH = '<svg viewBox="0 0 120 120"><rect x="22" y="34" width="76" height="54" rx="8" fill="none" stroke="#00704A" stroke-width="4"/><path d="M22 40 60 66l38-26" fill="none" stroke="#00704A" stroke-width="4" stroke-linejoin="round"/></svg>';
+  function readTimeOf(body){ const n = (body || []).join('').length; return Math.max(1, Math.round(n / 300)) + ' 分钟'; }
+  function renderCards(){
+    const html = posts.map((p, i) => `
+    <article class="card reveal in" data-i="${i}">
+      <div class="card-top">${p.img ? `<img src="${p.img}" alt="">` : `<div class="card-ph">${PH}</div>`}</div>
       <div class="card-body">
-        <div class="card-meta"><span>${p.d}</span><i></i><span>${p.read}</span></div>
+        <div class="card-meta"><span>${p.d}</span><i></i><span>${p.read || readTimeOf(p.body)}</span></div>
         <h3>${p.t}</h3>
         <p class="card-ex">${p.ex}</p>
         <div class="card-foot">
-          <span class="tag">${p.tags[0]}</span>
-          <span class="card-arrow">读 →</span>
+          <span class="tag">${(p.tags && p.tags[0]) || '随笔'}</span>
+          <span class="card-arrow">${p.mine ? '我写的 · 读 →' : '读 →'}</span>
         </div>
       </div>
     </article>`).join('');
-  $('#count').textContent = posts.length;
+    $('#cards').innerHTML =
+      `<button class="card-new" id="cardNew"><span class="plus">＋</span><b>写点新的</b><small>写完会留在<br>这台设备里</small></button>` + html;
+    $('#count').textContent = posts.length;
+  }
+  renderCards();
 
   /* 滚动 reveal */
   const io = new IntersectionObserver(es => {
@@ -535,10 +598,11 @@ body[data-view="reader"] .site{visibility:hidden}
     const p = posts[i];
     readerBody.innerHTML = `
       <h1 style="view-transition-name:post-title">${p.t}</h1>
-      <div class="reader-meta"><span>${p.d}</span><i></i><span>${p.read}</span></div>
+      <div class="reader-meta"><span>${p.d}</span><i></i><span>${p.read || readTimeOf(p.body)}</span>${p.mine ? '<span class="mine-badge">我写的</span>' : ''}</div>
       ${p.body.map((para, k) => `<p style="--i:${k}">${para}</p>`).join('')}
       <div class="reader-nav">
         <button class="btn sm" id="rPrev">${i > 0 ? '← ' + posts[i-1].t : ''}</button>
+        ${p.mine ? '<button class="btn sm" id="rEdit">编辑</button><button class="btn sm" id="rDel">删掉</button>' : ''}
         <button class="btn sm" id="rNext">${i < posts.length - 1 ? posts[i+1].t + ' →' : ''}</button>
       </div>`;
     $('#readerCount').textContent = (i + 1) + ' / ' + posts.length;
@@ -547,6 +611,12 @@ body[data-view="reader"] .site{visibility:hidden}
     next.style.visibility = i < posts.length - 1 ? 'visible' : 'hidden';
     if (prev) prev.onclick = () => i > 0 && openPost(i - 1);
     if (next) next.onclick = () => i < posts.length - 1 && openPost(i + 1);
+    const ed = $('#rEdit'), dl = $('#rDel');
+    if (ed) ed.onclick = () => openEditor(p.id);
+    if (dl) dl.onclick = () => {
+      if (!confirm('删掉这一篇？删了就找不回来了。')) return;
+      mine = mine.filter(x => x.id !== p.id); persistMine(); refreshPosts(); renderCards(); closePost();
+    };
   }
   function openPost(i){
     const go = () => {
@@ -563,17 +633,104 @@ body[data-view="reader"] .site{visibility:hidden}
     if (document.startViewTransition) document.startViewTransition(go); else go();
   }
   $('#cards').addEventListener('click', e => {
+    if (e.target.closest('#cardNew')) { openEditor(); return; }
     const c = e.target.closest('.card');
     if (c) openPost(Number(c.dataset.i));
   });
   $('#backBtn').addEventListener('click', closePost);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && document.body.dataset.view === 'reader') closePost();
+    if (e.key !== 'Escape') return;
+    if (document.body.dataset.view === 'reader') closePost();
+    else if (document.body.dataset.view === 'editor') closeEditor();
   });
   reader.addEventListener('scroll', () => {
     const h = reader.scrollHeight - reader.clientHeight;
     $('#readerProgress').style.width = (h > 0 ? (reader.scrollTop / h) * 100 : 0) + '%';
   }, { passive:true });
+
+  /* ==================== 写作：存本地 ==================== */
+  const editor = $('#editor'), edTitle = $('#edTitle'), edText = $('#edText'), edTag = $('#edTag');
+  const DRAFT_KEY = 'qg-draft';
+  let editingId = null;
+
+  function todayStr(){
+    const d = new Date();
+    return d.getFullYear() + ' · ' + String(d.getMonth() + 1).padStart(2, '0') + ' · ' + String(d.getDate()).padStart(2, '0');
+  }
+  function countWords(){
+    const n = edText.value.replace(/\s/g, '').length;
+    $('#edCount').textContent = n + ' 字';
+    return n;
+  }
+  function saveDraft(){
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ t: edTitle.value, b: edText.value, g: edTag.value })); } catch(e){}
+  }
+  function openEditor(id){
+    editingId = id || null;
+    const item = id ? mine.find(x => x.id === id) : null;
+    if (item){
+      edTitle.value = item.t;
+      edText.value = item.body.join('\n');
+      edTag.value = (item.tags || [])[0] || '';
+      $('#edDate').textContent = item.d;
+      $('#edStatus').textContent = '编辑中';
+    } else {
+      let draft = null;
+      try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch(e){}
+      edTitle.value = draft ? (draft.t || '') : '';
+      edText.value = draft ? (draft.b || '') : '';
+      edTag.value = draft ? (draft.g || '') : '';
+      $('#edDate').textContent = todayStr();
+      $('#edStatus').textContent = '草稿自动保存';
+    }
+    countWords();
+    document.body.dataset.view = 'editor';
+    editor.setAttribute('aria-hidden', 'false');
+    editor.scrollTo(0, 0);
+    setTimeout(() => { try { edTitle.focus(); } catch(e){} }, 60);
+  }
+  function closeEditor(){
+    document.body.dataset.view = '';
+    editor.setAttribute('aria-hidden', 'true');
+    editingId = null;
+  }
+  function savePost(){
+    const bodyTxt = edText.value.trim();
+    if (!bodyTxt){ alert('正文还空着。写一句也算。'); edText.focus(); return; }
+    const paras = bodyTxt.split(/\n+/).map(x => x.trim()).filter(Boolean);
+    const title = edTitle.value.trim() || '无题';
+    const tag = edTag.value.trim() || '我的';
+    const first = paras[0];
+    const ex = first.length > 46 ? first.slice(0, 46) + '…' : first;
+    let savedId;
+    if (editingId){
+      const idx = mine.findIndex(x => x.id === editingId);
+      if (idx >= 0){
+        mine[idx] = { ...mine[idx], t: title, ex, body: paras, tags: [tag], read: readTimeOf(paras) };
+        savedId = mine[idx].id;
+      }
+    } else {
+      savedId = 'm' + Date.now();
+      mine.unshift({ id: savedId, d: todayStr(), t: title, ex, body: paras, tags: [tag], read: readTimeOf(paras), mine: true });
+    }
+    persistMine(); refreshPosts(); renderCards();
+    try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
+    closeEditor();
+    const gi = mine.findIndex(x => x.id === savedId);
+    if (gi >= 0) openPost(gi);
+  }
+  $('#writeBtn').addEventListener('click', () => openEditor());
+  $('#writeBtn2').addEventListener('click', () => openEditor());
+  $('#edCancel').addEventListener('click', closeEditor);
+  $('#edSave').addEventListener('click', savePost);
+  edText.addEventListener('input', () => { countWords(); saveDraft(); });
+  edTitle.addEventListener('input', saveDraft);
+  edTag.addEventListener('input', saveDraft);
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && document.body.dataset.view === 'editor'){
+      e.preventDefault(); savePost();
+    }
+  });
 
   /* 头像上传 */
   const avatar = $('#avatar'), avatarImg = $('#avatarImg'), avatarFile = $('#avatarFile');
@@ -624,13 +781,6 @@ body[data-view="reader"] .site{visibility:hidden}
   onScroll();
   totop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
 
-  /* 数字滚动 */
-  const cnt = $('#count');
-  let n = 0;
-  const timer = setInterval(() => {
-    n++; cnt.textContent = n;
-    if (n >= posts.length) clearInterval(timer);
-  }, 120);
 })();
 </script>
 </body>
