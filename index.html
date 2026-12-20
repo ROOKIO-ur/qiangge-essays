@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>强哥随笔 | 写点东西，写不好也写</title>
+<meta name="description" content="强哥的随笔。一个还没写出来的作家，先给自己盖了个地方。">
+<style>
+/* ==================== 变量 ==================== */
+:root{
+  --green:#00704A;
+  --green-2:#00A862;
+  --deep:#1E3932;
+  --mint:#A5D8C1;
+  --gold:#F5C342;
+  --cream:#F7F7F7;
+  --card:#FFFFFF;
+  --ink:#1B1B1B;
+  --muted:#6E6E6E;
+  --faint:#9A9A9A;
+  --line:#E6E6E6;
+  --font:"Gotham","Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --pill:999px;
+  --wrap:1180px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  background:#FFFFFF; color:var(--ink);
+  font-family:var(--font); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+/* 背后一点绿：很淡的绿色渐变光斑，极缓慢漂 */
+body::before{
+  content:""; position:fixed; inset:-10%; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(46% 40% at 5% 2%, rgba(165,216,193,.40), transparent 66%),
+    radial-gradient(40% 36% at 98% 16%, rgba(165,216,193,.24), transparent 70%),
+    radial-gradient(54% 46% at 82% 99%, rgba(165,216,193,.32), transparent 68%),
+    radial-gradient(28% 24% at 26% 94%, rgba(245,195,66,.13), transparent 72%);
+  animation:bgDrift 36s ease-in-out infinite alternate;
+}
+@keyframes bgDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-2%,1.5%) scale(1.06)}}
+.site{position:relative; z-index:2}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{max-width:100%}
+::selection{background:var(--mint)}
+.container{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* ==================== 导航 ==================== */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fff;
+  border-bottom:1px solid transparent;
+  transition:box-shadow .3s var(--ease), border-color .3s;
+}
+.topbar.scrolled{border-bottom-color:var(--line); box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav{
+  display:flex; align-items:center; gap:28px;
+  height:72px; transition:height .3s var(--ease);
+}
+.topbar.scrolled .nav{height:62px}
+.brand{display:flex; align-items:center; gap:11px; font-weight:800; font-size:19px; letter-spacing:-.01em; color:var(--deep)}
+.brand i{
+  width:38px; height:38px; border-radius:50%; flex:none; display:grid; place-items:center;
+  background:var(--green); color:#fff; font-style:normal; font-size:17px; font-weight:800;
+  transition:transform .5s var(--ease), background .3s;
+}
+.brand:hover i{transform:rotate(-10deg) scale(1.06); background:var(--deep)}
+.nav-links{display:flex; gap:26px; margin-left:auto; font-size:13.5px; font-weight:600; color:#333}
+.nav-links a{position:relative; padding:4px 0; transition:color .25s}
+.nav-links a:hover{color:var(--green)}
+.nav-links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; border-radius:2px;
+  background:var(--green); transform:scaleX(0); transform-origin:left; transition:transform .3s var(--ease);
+}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ==================== 按钮 ==================== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:42px; padding:0 22px; border-radius:var(--pill);
+  font-size:14px; font-weight:700; letter-spacing:.01em; white-space:nowrap;
+  border:1.5px solid var(--green); background:#fff; color:var(--green);
+  transition:background .28s var(--ease), color .28s var(--ease), transform .2s, box-shadow .28s;
+}
+.btn:hover{background:var(--green); color:#fff; box-shadow:0 8px 20px rgba(0,112,74,.24)}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--green); color:#fff; border-color:var(--green)}
+.btn.solid:hover{background:var(--deep); border-color:var(--deep); box-shadow:0 10px 24px rgba(30,57,50,.28)}
+.btn.sm{height:36px; padding:0 18px; font-size:13px}
+.btn.ghost-dark{border-color:rgba(255,255,255,.55); background:transparent; color:#fff}
+.btn.ghost-dark:hover{background:#fff; color:var(--deep); border-color:#fff}
+
+/* ==================== Hero ==================== */
+.hero{padding:clamp(34px,6vw,72px) 0 clamp(40px,6vw,84px)}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:clamp(28px,5vw,64px); align-items:center}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; margin-bottom:20px;
+  font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--green);
+}
+.eyebrow::before{content:""; width:22px; height:2px; border-radius:2px; background:var(--green)}
+.hero h1{
+  margin:0 0 20px; font-size:clamp(34px,4.7vw,58px); line-height:1.1;
+  font-weight:800; letter-spacing:-.025em; color:var(--deep); text-wrap:balance;
+}
+.hero h1 em{font-style:normal; color:var(--green)}
+.hero p{margin:0 0 30px; font-size:clamp(16px,1.35vw,18.5px); color:var(--muted); max-width:29em}
+.hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+
+/* Hero 插画块 */
+.art{
+  position:relative; border-radius:26px; overflow:hidden; aspect-ratio:1/1;
+  background:var(--mint);
+  box-shadow:0 22px 60px rgba(30,57,50,.16);
+  animation:float 7s ease-in-out infinite alternate;
+}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.art .art-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  animation:ken 26s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1.2%)}}
+.art .ring{
+  position:absolute; border-radius:50%; border:3px solid var(--deep);
+  width:56%; aspect-ratio:1; left:22%; top:16%; opacity:.92;
+}
+.art .ring.short{width:34%; left:33%; top:27%; border-color:var(--green); opacity:.75}
+.art .core{
+  position:absolute; left:50%; top:38%; transform:translate(-50%,-50%);
+  width:24%; aspect-ratio:1; border-radius:50%; background:var(--deep); color:#fff;
+  display:grid; place-items:center; font-size:clamp(22px,3.4vw,34px); font-weight:800;
+  box-shadow:0 10px 26px rgba(30,57,50,.3);
+}
+.art .star{position:absolute; width:34px; height:34px; color:var(--gold); fill:currentColor;
+  animation:twinkle 3.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{transform:scale(.86) rotate(0)}to{transform:scale(1.1) rotate(18deg)}}
+.art .star.s1{left:14%; top:66%; animation-delay:.2s}
+.art .star.s2{right:15%; top:20%; width:24px; height:24px; animation-delay:1.1s}
+.art .star.s3{right:23%; bottom:16%; width:26px; height:26px; animation-delay:1.9s}
+.art .dotm{position:absolute; border-radius:50%; background:var(--green); opacity:.55}
+.art .dotm.d1{width:12px; height:12px; left:22%; top:24%}
+.art .dotm.d2{width:8px; height:8px; right:20%; top:58%}
+.art .dotm.d3{width:16px; height:16px; left:32%; bottom:20%; opacity:.35}
+.art .caption{
+  position:absolute; left:0; right:0; bottom:0; padding:26px 26px 22px;
+  background:linear-gradient(to top, rgba(30,57,50,.94) 6%, rgba(30,57,50,.55) 46%, rgba(30,57,50,0));
+  color:#fff;
+}
+.art .caption b{display:block; font-size:clamp(16px,1.7vw,20px); font-weight:800; letter-spacing:-.01em}
+.art .caption span{font-size:12.5px; letter-spacing:.05em; opacity:.95; color:#EAF6F0}
+
+/* ==================== 随笔卡片区 ==================== */
+.section{padding:clamp(28px,4vw,48px) 0 clamp(46px,6vw,72px)}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:26px}
+.sec-head h2{margin:0; font-size:clamp(22px,2.6vw,30px); font-weight:800; letter-spacing:-.02em; color:var(--deep)}
+.sec-head a{font-size:13.5px; font-weight:700; color:var(--green); display:inline-flex; align-items:center; gap:6px; transition:gap .25s var(--ease)}
+.sec-head a:hover{gap:11px}
+
+.cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+.card{
+  display:flex; flex-direction:column; background:var(--card);
+  border:1px solid var(--line); border-radius:16px; overflow:hidden; cursor:pointer;
+  transition:transform .38s var(--ease), box-shadow .38s var(--ease), border-color .3s;
+}
+.card:hover{transform:translateY(-6px); box-shadow:0 18px 44px rgba(30,57,50,.14); border-color:transparent}
+.card-top{
+  position:relative; aspect-ratio:16/10; display:grid; place-items:center; overflow:hidden;
+  background:var(--mint);
+}
+.card:nth-child(3n+2) .card-top{background:#CFE7DC}
+.card:nth-child(3n+3) .card-top{background:#E8F1EC}
+.card-top svg{width:44%; height:auto; transition:transform .6s var(--ease)}
+.card:hover .card-top svg{transform:scale(1.09) rotate(-4deg)}
+.card-body{padding:18px 20px 20px; display:flex; flex-direction:column; flex:1}
+.card-meta{display:flex; align-items:center; gap:10px; font-size:12px; color:var(--faint); letter-spacing:.04em; margin-bottom:9px}
+.card-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;display:inline-block}
+.card h3{margin:0 0 10px; font-size:19px; line-height:1.38; font-weight:800; letter-spacing:-.01em; color:#111;
+  transition:color .25s}
+.card:hover h3{color:var(--green)}
+.card-ex{margin:0 0 16px; font-size:14px; line-height:1.7; color:var(--muted);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.card-foot{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px}
+.tag{
+  display:inline-block; padding:4px 11px; border-radius:var(--pill);
+  background:#F1F7F4; color:var(--green); font-size:11.5px; font-weight:700; letter-spacing:.02em;
+}
+.card-arrow{font-size:13px; font-weight:700; color:var(--green); transition:transform .3s var(--ease)}
+.card:hover .card-arrow{transform:translateX(4px)}
+
+/* ==================== 关于 ==================== */
+.about{padding:clamp(30px,4vw,54px) 0 clamp(50px,7vw,88px)}
+.about-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(24px,4vw,56px); align-items:center}
+.avatar{
+  position:relative; width:104px; height:104px; border-radius:50%; cursor:pointer; flex:none; overflow:hidden;
+  background:var(--mint); display:grid; place-items:center; color:var(--deep); font-size:36px; font-weight:800;
+  box-shadow:0 0 0 3px #fff, 0 0 0 4.5px var(--mint);
+  transition:transform .5s var(--ease), box-shadow .4s;
+}
+.avatar:hover{transform:translateY(-3px) scale(1.03); box-shadow:0 0 0 3px #fff, 0 0 0 4.5px var(--green)}
+.avatar img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.avatar .hint{position:absolute; inset:0; display:grid; place-items:center; background:rgba(30,57,50,.6); color:#fff;
+  font-size:12px; font-weight:700; opacity:0; transition:opacity .3s; z-index:2}
+.avatar:hover .hint{opacity:1}
+.about h2{margin:0 0 14px; font-size:clamp(22px,2.6vw,30px); font-weight:800; letter-spacing:-.02em; color:var(--deep)}
+.about p{margin:0 0 14px; color:var(--muted); font-size:16.5px; line-height:1.8; max-width:34em}
+.about p strong{color:var(--ink); font-weight:800}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.chips span{
+  display:inline-block; padding:5px 13px; border-radius:var(--pill);
+  background:#F1F7F4; color:var(--green); font-size:12.5px; font-weight:700; letter-spacing:.01em;
+  border:1px solid rgba(0,112,74,.14);
+  transition:transform .25s var(--ease), background .25s, color .25s;
+}
+.chips span:hover{transform:translateY(-2px); background:var(--green); color:#fff}
+
+/* ==================== CTA ==================== */
+.cta{background:var(--deep); color:#fff; padding:clamp(40px,5vw,64px) 0}
+.cta-inner{display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap}
+.cta h2{margin:0 0 8px; font-size:clamp(22px,2.7vw,32px); font-weight:800; letter-spacing:-.02em}
+.cta p{margin:0; color:rgba(255,255,255,.72); font-size:15.5px}
+
+/* ==================== 页脚 ==================== */
+.foot{padding:44px 0 40px; border-top:1px solid var(--line); background:#fff}
+.foot-top{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:26px}
+.foot-links{display:flex; gap:26px; flex-wrap:wrap; font-size:13.5px; font-weight:600; color:#333}
+.foot-links a:hover{color:var(--green)}
+.foot-bottom{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  font-size:12.5px; color:var(--faint); padding-top:20px; border-top:1px solid var(--line)}
+
+/* ==================== 阅读视图 ==================== */
+.reader{position:fixed; inset:0; z-index:70; overflow-y:auto; background:#fff; display:none}
+body[data-view="reader"]{overflow:hidden}
+body[data-view="reader"] .reader{display:block}
+body[data-view="reader"] .site{visibility:hidden}
+.reader-progress{position:fixed; left:0; top:0; height:3px; width:0; z-index:80; background:var(--green); transition:width .08s linear}
+.reader-bar{
+  position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:16px clamp(20px,5vw,40px); background:rgba(255,255,255,.86); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.back{display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; color:var(--deep);
+  transition:color .25s, transform .25s}
+.back:hover{color:var(--green); transform:translateX(-3px)}
+.back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reader-count{font-size:12.5px; letter-spacing:.1em; color:var(--faint); font-weight:600}
+.reader-body{max-width:720px; margin:0 auto; padding:clamp(26px,5vh,56px) clamp(20px,5vw,24px) 96px}
+.reader-body h1{margin:0 0 14px; font-size:clamp(28px,4.4vw,44px); line-height:1.2; font-weight:800; letter-spacing:-.025em; color:var(--deep)}
+.reader-meta{display:flex; align-items:center; gap:11px; flex-wrap:wrap; font-size:12.5px; color:var(--faint);
+  letter-spacing:.05em; padding-bottom:22px; border-bottom:1px solid var(--line); margin-bottom:28px}
+.reader-body p{font-size:17.5px; line-height:1.85; color:#2C2C2C; margin:0 0 1.2em;
+  opacity:0; animation:fadeUp .75s var(--ease) forwards; animation-delay:calc(var(--i,0) * 60ms)}
+@keyframes fadeUp{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.reader-nav{margin-top:52px; padding-top:24px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+.reader-nav .btn{max-width:48%; overflow:hidden; text-overflow:ellipsis}
+
+/* ==================== 动效 ==================== */
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .8s var(--ease), transform .8s var(--ease)}
+.reveal.in{opacity:1; transform:none}
+.ink-ripple{position:fixed; z-index:95; pointer-events:none; border-radius:50%; border:1.5px solid var(--green);
+  animation:ripple .7s var(--ease) forwards}
+@keyframes ripple{from{width:0;height:0;opacity:.5;transform:translate(-50%,-50%)}
+  to{width:120px;height:120px;opacity:0;transform:translate(-50%,-50%)}}
+.totop{position:fixed; right:24px; bottom:24px; z-index:60; width:46px; height:46px; border-radius:50%;
+  display:grid; place-items:center; background:var(--green); color:#fff; box-shadow:0 10px 26px rgba(0,112,74,.34);
+  opacity:0; transform:translateY(14px) scale(.9); pointer-events:none;
+  transition:opacity .3s, transform .42s var(--ease), background .25s}
+.totop.show{opacity:1; transform:none; pointer-events:auto}
+.totop:hover{background:var(--deep)}
+.totop svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
+::view-transition-old(root){animation:fadeOutV .2s ease both}
+::view-transition-new(root){animation:fadeInV .35s var(--ease) both}
+@keyframes fadeOutV{to{opacity:0}}
+@keyframes fadeInV{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+::view-transition-group(post-title){animation-duration:.5s; animation-timing-function:var(--ease)}
+
+/* ==================== 响应式 ==================== */
+@media (max-width:1080px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .art{order:-1; aspect-ratio:16/11}
+  .art .ring{width:34%; left:33%; top:12%}
+  .art .ring.short{width:22%; left:39%; top:19%}
+  .art .core{top:32%; width:16%; font-size:22px}
+  .about-grid{grid-template-columns:1fr; gap:24px}
+  .nav-links{display:none}
+  .nav{height:64px}
+  .brand{font-size:17px}
+}
+@media (max-width:620px){
+  .container{padding:0 18px}
+  .cards{grid-template-columns:1fr; gap:18px}
+  .cta-inner{align-items:flex-start}
+  .hero-actions .btn{flex:1}
+  .reader-nav .btn{max-width:100%; width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important; transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="site">
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top"><i>强</i>强哥随笔</a>
+      <nav class="nav-links">
+        <a href="#notes">随笔</a>
+        <a href="#about">关于</a>
+        <a href="#write">写作</a>
+      </nav>
+      <a class="btn solid sm" href="#notes" style="margin-left:8px">读第一篇</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">随笔 · 第 1 年</span>
+          <h1>写点东西，<br><em>写不好也写。</em></h1>
+          <p>一个还没写出来的作家，先给自己盖了个地方。这里没有热点，没有结论，只有一个年轻人看到的东西。</p>
+          <div class="hero-actions">
+            <a class="btn solid" href="#notes">从最新的读起</a>
+            <a class="btn" href="#about">关于我</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="ring short"></div>
+          <div class="core">强</div>
+<svg class="star s1" viewBox="0 0 24 24"><path d="M12 1.6l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.8 6.2 19.4l1.6-6.6L2.6 8.4l6.8-.5z"/></svg>
+<svg class="star s2" viewBox="0 0 24 24"><path d="M12 1.6l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.8 6.2 19.4l1.6-6.6L2.6 8.4l6.8-.5z"/></svg>
+<svg class="star s3" viewBox="0 0 24 24"><path d="M12 1.6l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.8 6.2 19.4l1.6-6.6L2.6 8.4l6.8-.5z"/></svg>
+          <span class="dotm d1"></span><span class="dotm d2"></span><span class="dotm d3"></span>
+          <div class="caption"><b>强哥</b><span>大学生 · 想成为作家 · 和平精英最高黄金</span></div>
+        </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 随笔 -->
+    <section class="section" id="notes">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2>最新的随笔</h2>
+          <a href="#notes">全部 <span id="count">—</span> 篇 →</a>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="avatar" id="avatar" title="点一下换头像">
+            <span>强</span>
+            <img id="avatarImg" alt="" hidden>
+            <div class="hint">换一张</div>
+            <input type="file" id="avatarFile" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">关于</span>
+          <h2>我是强哥</h2>
+          <p>二十岁，在读大学生，不是文学系，也没人教我写。</p>
+          <p>我读，我抄，我在没课的时候坐阳台上写。写得慢，一篇要改七八遍。</p>
+          <p><strong>“强哥”是我哥叫的</strong>。投稿那年署名栏空了太久，我随手写了这两个字，就一直用到现在。</p>
+          <p>平时打和平精英（最高黄金，一般不主动提）、蛋仔派对（认真，输了就重开）。美式不加糖——加糖就不像话了。自己也管自己叫文艺青年。</p>
+          <div class="chips">
+            <span>和平精英 · 黄金</span><span>蛋仔派对 · 认真</span><span>美式不加糖</span><span>自称文艺青年</span><span>备忘录 214 条只有标题</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="write">
+      <div class="container cta-inner">
+        <div>
+          <h2>下一篇正在写。</h2>
+          <p>写完了，就贴在这里。</p>
+        </div>
+        <a class="btn ghost-dark" href="#notes">回去读 →</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="container">
+        <div class="foot-top">
+          <a class="brand" href="#top"><i>强</i>强哥随笔</a>
+          <nav class="foot-links">
+            <a href="#notes">随笔</a>
+            <a href="#about">关于</a>
+            <a href="#write">写作</a>
+          </nav>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 强哥</span>
+          <span>写在纸上，再敲进电脑</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- 阅读视图 -->
+<article class="reader" id="reader" aria-hidden="true">
+  <div class="reader-progress" id="readerProgress"></div>
+  <div class="reader-bar">
+    <button class="back" id="backBtn">
+      <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>返回
+    </button>
+    <span class="reader-count" id="readerCount"></span>
+  </div>
+  <div class="reader-body" id="readerBody"></div>
+</article>
+
+<button class="totop" id="totop" title="回到顶部">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  const posts = [
+    { d:'2026 · 12 · 18', t:'我不喜欢自己的笔名，但我用它', read:'2 分钟', tags:['笔名'],
+      ex:'“强哥”是我哥叫的。后来我投稿的时候随手写了这两个字，就一直用到现在。',
+      body:[
+        '“强哥”是我哥叫的。他比我大六岁，叫得随意，像在叫人吃饭。',
+        '后来我投稿，署名那一栏空了很久，我随手写了“强哥”两个字。编辑回邮件的时候也是这么叫我的——从那天起，它就成了我的名字。',
+        '我其实不太喜欢它。它不像一个写作者的名字，更像楼下修电脑的师傅。但我一直没换。',
+        '一个写东西的人，先得有一个别人能想起来的名字，然后才能有别的东西。名字难听也是名字。它至少是我自己捡的。'
+      ]},
+    { d:'2026 · 12 · 15', t:'我的文艺青年认证材料', read:'2 分钟', tags:['自述'],
+      ex:'我一般自己称自己为文艺青年。说这句话的时候手里最好有杯美式，不加糖——加糖就不像话了。',
+      body:[
+        '我一般自己称自己为文艺青年。这句话说出口要慢一点，手里最好有杯美式，不加糖——加糖就不像话了。',
+        '我的认证材料如下。',
+        '一、买过《百年孤独》，读到第 27 页。那页我一直留着，随时可以回去。',
+        '二、手机备忘录里 214 条灵感，平均每条 11 个字，标题都挺有气势。',
+        '三、和平精英打了一千多局，最高黄金。这事一般不主动提。',
+        '四、蛋仔派对打得很认真，输了会重开，第二天不承认自己玩过。',
+        '五、去过 17 家咖啡馆写东西，写完 2 篇，其余时间在拍照。',
+        '六、朋友圈一条不发，但每条都看。',
+        '七、说自己在读博尔赫斯，其实在等电子书打折。',
+        '八、有一本手抄笔记本，买来三年，第一页空着——大概是留给什么大事。',
+        '以上材料，我自己看着都觉得挺像那么回事。所以就一边心虚，一边继续用。装久了，也就真是了。'
+      ]},
+    { d:'2026 · 12 · 09', t:'凌晨一点的便利店', read:'3 分钟', tags:['日常'],
+      ex:'宿舍楼十一点半锁门。我把这句话说给很多人听，他们都当玩笑。',
+      body:[
+        '宿舍楼十一点半锁门。我把这句话说给很多人听，他们都当玩笑。今天是我第十二次踩着关门的点回来，手里还捏着一根关东煮的竹签。',
+        '便利店的阿姨认得我了。她总把萝卜多煮一会儿，说我没吃晚饭不能让胃里空着。她讲话带口音，“空”字说得像“控”。',
+        '我说我来读大学就是为了以后不用值夜班。她说那好，那你记得把夜班写成文章。',
+        '那天我在店门口的白板上写：本店无 WiFi。第二天她把它擦掉，改成——本店有热汤。',
+        '我想写清楚：一个人为什么会在凌晨一点站在冷柜前，挑一根最便宜的玉米。这件事没人教我写，但每个晚上都在给我上课。'
+      ]},
+    { d:'2026 · 11 · 24', t:'把台灯挪到左边', read:'2 分钟', tags:['写作'],
+      ex:'我一边打字一边被自己的影子压住纸。把它挪到左边，影子去了右边，字就亮在正中间。',
+      body:[
+        '写作的手感，是从挪一盏灯开始的。',
+        '以前它在我右手边，我一边打字一边被自己的影子压住纸。后来我把它挪到左边，影子去了右边，字就亮在正中间。',
+        '这事有个正经名字，叫“改变光源角度”。我是在一本讲摄影的书里看到的，作者说要拍一张好照片，先别管相机，先把灯挪一挪。',
+        '写作大概也是这样。这三个月我做了很多类似的事：把手机放到阳台充电，把闹钟拨到六点四十，把书桌收拾到只剩一支笔。它们都没让我写出什么。',
+        '但它们让我坐下来了——这件事占了一半。剩下那一半，是等那句话自己来。'
+      ]},
+    { d:'2026 · 11 · 06', t:'阳台上的第三张凳子', read:'2 分钟', tags:['日常'],
+      ex:'写不出来的人，缺的往往不是一个想法，是一个可以不做什么的地方。',
+      body:[
+        '宿舍阳台一直放着两张塑料凳。现在我搬了第三张进来。',
+        '它不高，也不新，是从楼下旧物堆里捡的。天好的时候我把它放在墙角晒太阳，天不好的时候我把它搬去接雨。',
+        '我总觉得写不出来东西的人，缺的往往不是一个想法，是一个可以不做什么的地方。',
+        '坐二十分钟，什么都不干。看阿姨在菜地里翻土，看隔壁楼晒被子，看一只狗在楼下等另一只狗。',
+        '然后回去，坐下，写。写得不好也没关系。这半年我写完的每一篇，都是从那张凳子上开始的。'
+      ]},
+    { d:'2026 · 10 · 21', t:'我还没写出来的那封信', read:'2 分钟', tags:['家'],
+      ex:'我想给我爸写一封信。不是微信，是写在纸上那种。',
+      body:[
+        '我想给我爸写一封信。不是微信，是写在纸上那种。',
+        '我把纸折了三次，写了“爸”，后面空着。我不知道该怎么称呼他。他在电话里总说“行”“嗯”“知道了”，四个字就是一段对话。',
+        '我打算写：你上次在车站送我的时候，我看见你回头点了根烟，那根烟烧得很慢。',
+        '我打算写：我以后大概会写很多字，没有一篇是写给你的。',
+        '我打算写：我今年二十，还没挣过一分钱。',
+        '然后把它写完，封起来，塞进抽屉，不寄出去。有些信，写完了比寄出去更有用。'
+      ]}
+  ];
+
+  /* 卡片顶部的抽象图形 */
+  const shapes = [
+    '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="none" stroke="#1E3932" stroke-width="4"/><circle cx="60" cy="60" r="15" fill="#1E3932"/><path d="M95 25l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#F5C342"/></svg>',
+    '<svg viewBox="0 0 120 120"><path d="M60 18l12 27 29 3-22 19 7 29-26-16-26 16 7-29-22-19 29-3z" fill="none" stroke="#1E3932" stroke-width="4" stroke-linejoin="round"/><circle cx="96" cy="96" r="7" fill="#00704A"/></svg>',
+    '<svg viewBox="0 0 120 120"><rect x="24" y="24" width="72" height="72" rx="18" fill="none" stroke="#1E3932" stroke-width="4"/><path d="M44 74c10-22 22-22 32-44" fill="none" stroke="#00704A" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="44" r="6" fill="#F5C342"/></svg>',
+    '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="#1E3932" stroke-width="4"/><path d="M24 60h72" stroke="#00704A" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="13" fill="#F5C342"/></svg>',
+    '<svg viewBox="0 0 120 120"><path d="M60 22c16 16 16 40 0 56-16-16-16-40 0-56z" fill="none" stroke="#1E3932" stroke-width="4"/><path d="M60 78v22" stroke="#00704A" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="34" r="7" fill="#F5C342"/></svg>'
+  ];
+
+  /* 卡片 */
+  $('#cards').innerHTML = posts.map((p, i) => `
+    <article class="card reveal" data-i="${i}" style="transition-delay:${i * 60}ms">
+      <div class="card-top">${shapes[i % shapes.length]}</div>
+      <div class="card-body">
+        <div class="card-meta"><span>${p.d}</span><i></i><span>${p.read}</span></div>
+        <h3>${p.t}</h3>
+        <p class="card-ex">${p.ex}</p>
+        <div class="card-foot">
+          <span class="tag">${p.tags[0]}</span>
+          <span class="card-arrow">读 →</span>
+        </div>
+      </div>
+    </article>`).join('');
+  $('#count').textContent = posts.length;
+
+  /* 滚动 reveal */
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:.1, rootMargin:'0px 0px -6% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* 阅读视图 */
+  const reader = $('#reader'), readerBody = $('#readerBody');
+  function renderReader(i){
+    const p = posts[i];
+    readerBody.innerHTML = `
+      <h1 style="view-transition-name:post-title">${p.t}</h1>
+      <div class="reader-meta"><span>${p.d}</span><i></i><span>${p.read}</span></div>
+      ${p.body.map((para, k) => `<p style="--i:${k}">${para}</p>`).join('')}
+      <div class="reader-nav">
+        <button class="btn sm" id="rPrev">${i > 0 ? '← ' + posts[i-1].t : ''}</button>
+        <button class="btn sm" id="rNext">${i < posts.length - 1 ? posts[i+1].t + ' →' : ''}</button>
+      </div>`;
+    $('#readerCount').textContent = (i + 1) + ' / ' + posts.length;
+    const prev = $('#rPrev'), next = $('#rNext');
+    prev.style.visibility = i > 0 ? 'visible' : 'hidden';
+    next.style.visibility = i < posts.length - 1 ? 'visible' : 'hidden';
+    if (prev) prev.onclick = () => i > 0 && openPost(i - 1);
+    if (next) next.onclick = () => i < posts.length - 1 && openPost(i + 1);
+  }
+  function openPost(i){
+    const go = () => {
+      renderReader(i);
+      document.body.dataset.view = 'reader';
+      reader.setAttribute('aria-hidden', 'false');
+      reader.scrollTo(0, 0);
+      $('#readerProgress').style.width = '0';
+    };
+    if (document.startViewTransition) document.startViewTransition(go); else go();
+  }
+  function closePost(){
+    const go = () => { document.body.dataset.view = ''; reader.setAttribute('aria-hidden', 'true'); };
+    if (document.startViewTransition) document.startViewTransition(go); else go();
+  }
+  $('#cards').addEventListener('click', e => {
+    const c = e.target.closest('.card');
+    if (c) openPost(Number(c.dataset.i));
+  });
+  $('#backBtn').addEventListener('click', closePost);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.dataset.view === 'reader') closePost();
+  });
+  reader.addEventListener('scroll', () => {
+    const h = reader.scrollHeight - reader.clientHeight;
+    $('#readerProgress').style.width = (h > 0 ? (reader.scrollTop / h) * 100 : 0) + '%';
+  }, { passive:true });
+
+  /* 头像上传 */
+  const avatar = $('#avatar'), avatarImg = $('#avatarImg'), avatarFile = $('#avatarFile');
+  const setAvatar = src => { avatarImg.src = src; avatarImg.hidden = false;
+    const s = avatar.querySelector('span'); if (s) s.style.display = 'none'; };
+  try{ const s = localStorage.getItem('qg-avatar'); if (s) setAvatar(s); }catch(e){}
+  avatar.addEventListener('click', () => avatarFile.click());
+  avatarFile.addEventListener('change', () => {
+    const f = avatarFile.files && avatarFile.files[0]; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const S = 360, cv = document.createElement('canvas');
+        cv.width = cv.height = S;
+        const ctx = cv.getContext('2d');
+        const sc = Math.max(S / img.width, S / img.height);
+        const w = img.width * sc, h = img.height * sc;
+        ctx.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+        const data = cv.toDataURL('image/jpeg', .85);
+        setAvatar(data);
+        try{ localStorage.setItem('qg-avatar', data); }catch(e){}
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+    avatarFile.value = '';
+  });
+
+  /* 点击涟漪 */
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') return;
+    const r = document.createElement('div');
+    r.className = 'ink-ripple';
+    r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 720);
+  });
+
+  /* 顶栏 + 回顶 */
+  const topbar = $('#topbar'), totop = $('#totop');
+  const onScroll = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    topbar.classList.toggle('scrolled', y > 10);
+    totop.classList.toggle('show', y > 400);
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+  totop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  /* 数字滚动 */
+  const cnt = $('#count');
+  let n = 0;
+  const timer = setInterval(() => {
+    n++; cnt.textContent = n;
+    if (n >= posts.length) clearInterval(timer);
+  }, 120);
+})();
+</script>
+</body>
+</html>
